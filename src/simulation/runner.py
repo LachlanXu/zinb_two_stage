@@ -15,6 +15,7 @@ from .data_generator import DataSimulator, SimulationConfig
 from ..models.zinb_mixed import ZINBMixedModel
 from ..models.stage2_regression import LinearRegressionStage2, SemiparametricAFTStage2
 from ..utils.statistics import coverage_probability
+
 from joblib import Parallel, delayed
 
 
@@ -205,7 +206,7 @@ class SimulationRunner:
         #         config, model_type, outcome_type, seed=rep
         #     )
         #     results.append(result)
-        
+
         # 使用 joblib 开启多进程，n_jobs=-1 表示使用所有可用的 CPU 核心
         if self.verbose:
             print(f"正在使用多进程并行运行 {self.n_replicates} 次模拟...")
@@ -214,7 +215,7 @@ class SimulationRunner:
             delayed(self.run_single_replicate)(config, model_type, outcome_type, seed=rep)
             for rep in range(self.n_replicates)
         )
-                
+        
         # Calculate summary statistics
         return self._summarize_results(results, config, model_type)
     
