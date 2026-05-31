@@ -26,7 +26,7 @@ class ZINBMixedModel:
     """
     
     def __init__(self, model_type: str = 'simplified', max_iter: int = 200, 
-                 tol: float = 1e-6, verbose: bool = False):
+                 tol: float = 1e-4, verbose: bool = False): # tol原来设置为1e-6，改为1e-4以加快收敛
         """
         Initialize ZINB Mixed Model.
         
@@ -262,7 +262,7 @@ class ZINBMixedModel:
                     return -(ll + prior)
             
             try:
-                result = optimize.minimize(neg_posterior, x0, method='L-BFGS-B', bounds=bounds)
+                result = optimize.minimize(neg_posterior, x0, method='L-BFGS-B', bounds=bounds, options={'ftol': 1e-4}) # 增加 options={'ftol': 1e-4}， 降低内部优化的精度
                 
                 if self.model_type == 'simplified':
                     random_effects['a_i0'][i] = result.x[0]
